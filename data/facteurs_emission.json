@@ -1,0 +1,149 @@
+{
+  "transport": {
+    "voiture": {
+      "thermique": 0.192,
+      "electrique": 0.053,
+      "hybride": 0.110,
+      "label": "Voiture (kg CO2e/km)"
+    },
+    "train": {
+      "tgv": 0.003,
+      "ter": 0.023,
+      "label": "Train (kg CO2e/km)"
+    },
+    "velo": {
+      "standard": 0.000,
+      "electrique": 0.006,
+      "label": "Vélo (kg CO2e/km)"
+    },
+    "avion": {
+      "court_courrier": 0.255,
+      "moyen_courrier": 0.145,
+      "long_courrier": 0.210,
+      "label": "Avion (kg CO2e/km)"
+    },
+    "bus": {
+      "urbain": 0.100,
+      "interurbain": 0.030,
+      "label": "Bus (kg CO2e/km)"
+    },
+    "metro_tram": {
+      "standard": 0.005,
+      "label": "Métro/Tram (kg CO2e/km)"
+    }
+  },
+  "alimentation": {
+    "vegan": {
+      "co2_par_jour": 1.5,
+      "label": "Vegan (kg CO2e/jour)"
+    },
+    "vegetarien": {
+      "co2_par_jour": 2.0,
+      "label": "Végétarien (kg CO2e/jour)"
+    },
+    "omnivore_modere": {
+      "co2_par_jour": 3.5,
+      "label": "Omnivore modéré (kg CO2e/jour)"
+    },
+    "omnivore": {
+      "co2_par_jour": 5.0,
+      "label": "Omnivore (kg CO2e/jour)"
+    },
+    "viande": {
+      "co2_par_jour": 7.0,
+      "label": "Riche en viande (kg CO2e/jour)"
+    }
+  },
+  "logement": {
+    "appartement": {
+      "co2_par_m2_an": 25.0,
+      "label": "Appartement (kg CO2e/m²/an)"
+    },
+    "maison": {
+      "co2_par_m2_an": 35.0,
+      "label": "Maison (kg CO2e/m²/an)"
+    }
+  },
+  "numerique": {
+    "faible": {
+      "co2_par_an": 150.0,
+      "label": "Usage numérique faible (kg CO2e/an)"
+    },
+    "moyen": {
+      "co2_par_an": 350.0,
+      "label": "Usage numérique moyen (kg CO2e/an)"
+    },
+    "eleve": {
+      "co2_par_an": 700.0,
+      "label": "Usage numérique élevé (kg CO2e/an)"
+    }
+  },
+  "references": {
+    "moyenne_francaise_tonnes": 8.9,
+    "objectif_2030_tonnes": 2.0,
+    "source": "ADEME — Base Empreinte® / Bilans GES",
+    "source_url": "https://base-empreinte.ademe.fr/"
+  },
+  "actions_reduction": [
+    {
+      "id": "train_vs_voiture",
+      "titre": "Passer au train pour les trajets <500 km",
+      "reduction_tonnes": 1.2,
+      "condition": "transport_principal == 'voiture'"
+    },
+    {
+      "id": "velo_courts_trajets",
+      "titre": "Utiliser le vélo pour les trajets <5 km",
+      "reduction_tonnes": 0.5,
+      "condition": "transport_principal == 'voiture'"
+    },
+    {
+      "id": "moins_de_viande",
+      "titre": "Réduire la viande à 1x/semaine",
+      "reduction_tonnes": 0.8,
+      "condition": "alimentation in ('omnivore', 'viande')"
+    },
+    {
+      "id": "passer_vegan",
+      "titre": "Adopter un régime végétalien",
+      "reduction_tonnes": 1.8,
+      "condition": "alimentation in ('omnivore', 'viande', 'omnivore_modere')"
+    },
+    {
+      "id": "isolation",
+      "titre": "Améliorer l'isolation du logement",
+      "reduction_tonnes": 0.6,
+      "condition": null
+    },
+    {
+      "id": "numerique_cloud_vert",
+      "titre": "Passer à un cloud vert et alléger ses emails",
+      "reduction_tonnes": 0.3,
+      "condition": "numerique in ('moyen', 'eleve')"
+    },
+    {
+      "id": "numerique_streaming",
+      "titre": "Réduire le streaming vidéo (SD au lieu de 4K)",
+      "reduction_tonnes": 0.2,
+      "condition": "numerique == 'eleve'"
+    },
+    {
+      "id": "covoiturage",
+      "titre": "Pratiquer le covoiturage quotidien",
+      "reduction_tonnes": 0.4,
+      "condition": "transport_principal == 'voiture'"
+    },
+    {
+      "id": "train_vs_avion",
+      "titre": "Prendre le train plutôt que l'avion en Europe",
+      "reduction_tonnes": 1.5,
+      "condition": "transport_principal == 'avion'"
+    },
+    {
+      "id": "energie_verte",
+      "titre": "Passer à un fournisseur d'électricité verte",
+      "reduction_tonnes": 0.4,
+      "condition": null
+    }
+  ]
+}

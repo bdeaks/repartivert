@@ -1,0 +1,5 @@
+# RépartiVert — Calculateur d'empreinte carbone
+# Aucune dépendance externe requise (stdlib uniquement)
+# Pour lancer les tests :
+#   pip install pytest
+#   python -m pytest tests/
